@@ -6,6 +6,7 @@
 //   3. 保存時: 本文に残っている uuid のファイルだけを `article_images[<uuid>]` としてフォームに載せる
 // サーバ側（ArticleImageAttacher）が R2 へアップロードし、公開 URL に置換してから保存する。
 
+import { renderMarkdown } from '@/components/markdown.js'
 import { createEditor, insertText } from './editor.js'
 
 const TEXTAREA_ID = 'admin-article-text'
@@ -36,14 +37,7 @@ const resolvePlaceholders = (text) => {
 
 // マークダウンをプレビュー画面に表示する
 const preview = function (sel) {
-  marked.setOptions({
-    breaks: true,
-    langPrefix: '',
-    highlight: function (code, lang) {
-      return hljs.highlightAuto(code, [lang]).value;
-    }
-  });
-  let html = marked.parse(resolvePlaceholders(sel.val()));
+  const html = renderMarkdown(resolvePlaceholders(sel.val()));
   $(`#${PREVIEW_ID}`).html(html);
 }
 

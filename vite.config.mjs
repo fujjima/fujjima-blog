@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite"
 export default defineConfig({
   plugins: [
     inject({
+      include: /\.[cm]?js$/,
       $: 'jquery',
       jQuery: 'jquery',
     }),
