@@ -11,6 +11,7 @@ module ArticlesHelper
     extract_text = ActionView::Base.full_sanitizer
                                    .sanitize(text)
                                    .gsub(/[\r\n]/, '')
+                                   .gsub('&nbsp;', "\u{A0}") # truncate で再度エスケープされ、文字列として表示されるのを防ぐ
 
     truncate(extract_text, length: META_TAG_TEXT_MAC_SIZE)
   end
