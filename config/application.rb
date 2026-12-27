@@ -20,6 +20,10 @@ module FujjimaBlog
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w(assets tasks))
 
+    # NOTE: 画像は R2 に保存しており Active Storage は使っていないため、URL を無効にする。
+    #       Marcel を R2Uploader で使っているので、Active Storage 自体は読み込んだままにする
+    config.active_storage.draw_routes = false
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
