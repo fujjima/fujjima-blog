@@ -6,6 +6,8 @@
 //   3. 保存時: 本文に残っている uuid のファイルだけを `article_images[<uuid>]` としてフォームに載せる
 // サーバ側（ArticleImageAttacher）が R2 へアップロードし、公開 URL に置換してから保存する。
 
+import { createEditor, insertText } from './editor.js'
+
 const TEXTAREA_ID = 'admin-article-text'
 const FORM_ID = 'admin-article-form'
 const PREVIEW_ID = 'markdown-preview'
@@ -52,27 +54,11 @@ const imagePlaceholder = ({ title = '', token = '' }) => {
   return `![${title}](upload://${token})`
 }
 
-// insertedText: 挿入したいテキスト
-const insertTextIntoTextarea = (insertedText) => {
-  const textarea = document.getElementById(TEXTAREA_ID)
-  let sentence = textarea.value
-  let len = sentence.length
-  let pos = textarea.selectionStart
-
-  let before = sentence.substr(0, pos)
-  let after = sentence.substr(pos, len)
-  sentence = before + insertedText + after
-
-  // MEMO: textarea内の文章の置き換え
-  textarea.value = sentence
-  textarea.selectionStart = textarea.selectionEnd = pos + insertedText.length
-}
-
 // ドロップされた画像をメモリに保持し、本文にプレースホルダを挿入する
-const addPendingImage = (file) => {
+const addPendingImage = (view, file) => {
   const token = generateToken()
   pendingImages.set(token, { file, objectUrl: URL.createObjectURL(file) })
-  insertTextIntoTextarea(imagePlaceholder({ title: file.name, token }))
+  insertText(view, imagePlaceholder({ title: file.name, token }))
 }
 
 // 本文中に残っているプレースホルダの uuid 一覧
@@ -106,36 +92,31 @@ const attachPendingImagesToForm = (form) => {
   })
 }
 
+// 画像のみを受け付け、それ以外のファイルは名前を表示して知らせる
+const handleDroppedFiles = (view, files) => {
+  const rejected = []
+  files.forEach((file) => {
+    if (file.type.startsWith('image/')) {
+      addPendingImage(view, file)
+    } else {
+      rejected.push(file.name)
+    }
+  })
+
+  if (rejected.length > 0) {
+    alert(`画像ファイルのみドロップできます: ${rejected.join(', ')}`)
+  }
+}
+
 $(function () {
+  const view = createEditor({
+    textarea: document.getElementById(TEXTAREA_ID),
+    onChange: updatePreview,
+    onDropFiles: (files) => handleDroppedFiles(view, files),
+  })
+
   // 遷移、ロード時に実行させる
   updatePreview();
-
-  $(`#${TEXTAREA_ID}`).on(
-    "keyup", function () {
-      updatePreview()
-    }
-  );
-
-  // ファイル（画像のみ）を検知し、プレースホルダを挿入してプレビューに表示する
-  $(`#${TEXTAREA_ID}`).on("drop", function (e) {
-    e.preventDefault()
-    const files = Array.from(e.originalEvent.dataTransfer.files || [])
-    if (files.length === 0) return;
-
-    const rejected = []
-    files.forEach((file) => {
-      if (file.type.startsWith('image/')) {
-        addPendingImage(file)
-      } else {
-        rejected.push(file.name)
-      }
-    })
-    updatePreview()
-
-    if (rejected.length > 0) {
-      alert(`画像ファイルのみドロップできます: ${rejected.join(', ')}`)
-    }
-  });
 
   // 保存時に画像ファイルをフォームへ載せる
   $(`#${FORM_ID}`).on("submit", function () {
