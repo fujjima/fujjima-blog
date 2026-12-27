@@ -4,9 +4,9 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby '3.3.11'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '7.1.3.4'
+gem 'rails', '~> 7.1.6'
 gem 'pg', '>= 0.18', '< 2.0'
-gem 'puma', '~> 6.4'
+gem 'puma', '~> 7.2'
 gem 'sass-rails', '>= 6'
 # gem 'redis', '~> 4.0'
 # gem 'bcrypt', '~> 3.1.7'
