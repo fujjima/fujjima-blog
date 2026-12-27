@@ -1,0 +1,8 @@
+// チェックボックス付きの項目（- [ ] / - [x]）は黒丸を表示しない
+@mixin task-list {
+  li:has(> input[type="checkbox"]),
+  // 項目間に空行がある場合は p で囲まれる
+  li:has(> p:first-child > input[type="checkbox"]) {
+    list-style: none;
+  }
+}
