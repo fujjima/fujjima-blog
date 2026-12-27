@@ -15,7 +15,7 @@
     "admin-lte": "git+https://github.com/fujjima/AdminLTE.git#master",
     "bootstrap": "4.6.2",
     "jquery": "3.6.3",
-    "sass": "1.49.9",
+    "sass": "1.109.0",
     "tailwindcss": "^4.2.1"
   },
   "version": "0.1.0",
