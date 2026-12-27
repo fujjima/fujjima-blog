@@ -1,3 +1,5 @@
+@use "@/stylesheets/task_list" as *;
+
 // 本文の入力欄（CodeMirror）
 #admin-article-editor {
   .cm-editor {
@@ -26,6 +28,8 @@
 #markdown-preview {
   height: 100%;
   overflow-wrap: anywhere;
+
+  @include task-list;
 
   // プレビュー表示上だけ枠内に収める（アップロードする画像自体は縮小しない）
   img {

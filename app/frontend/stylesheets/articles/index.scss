@@ -1,3 +1,5 @@
+@use "@/stylesheets/task_list" as *;
+
 // --------------------------------------------------
 // 対象：_article.html.haml
 
@@ -125,6 +127,8 @@ body:has(.post-list) {
   li {
     margin-top: 5px;
   }
+
+  @include task-list;
 
   blockquote {
     margin-inline: 0;
