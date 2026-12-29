@@ -11,7 +11,7 @@ class User < ApplicationRecord
 
   accepts_nested_attributes_for :authentications
 
-  enum role: { general: 0, admin: 1 }
+  enum :role, { general: 0, admin: 1 }
 
   def check_if_user_only
     errors.add(:user, '既に上限ユーザー数に達しています') if User.count >= 1

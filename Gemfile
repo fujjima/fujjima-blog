@@ -4,7 +4,7 @@ git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 ruby '3.3.11'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.1.6'
+gem 'rails', '~> 8.1.4'
 gem 'pg', '>= 0.18', '< 2.0'
 gem 'puma', '~> 7.2'
 gem 'sass-rails', '>= 6'
@@ -20,8 +20,6 @@ gem 'haml-rails'
 gem 'kaminari'
 gem 'memoist'
 gem 'meta-tags'
-# TODO: rails7へアップデートしたらpsychのバージョン指定は不要になるはずなので消す
-gem 'psych', '< 4'
 gem 'rails-i18n'
 gem 'sorcery'
 gem 'vite_rails'

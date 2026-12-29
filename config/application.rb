@@ -9,7 +9,7 @@ Bundler.require(*Rails.groups)
 module FujjimaBlog
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.1
+    config.load_defaults 8.1
 
     config.time_zone = 'Asia/Tokyo'
     config.i18n.default_locale = :ja
@@ -23,6 +23,8 @@ module FujjimaBlog
     # NOTE: 画像は R2 に保存しており Active Storage は使っていないため、URL を無効にする。
     #       Marcel を R2Uploader で使っているので、Active Storage 自体は読み込んだままにする
     config.active_storage.draw_routes = false
+    # 画像の変換機能も使っていないため無効にする（有効だと image_processing gem がないという警告が起動時に出る）
+    config.active_storage.variant_processor = :disabled
 
     # Configuration for the application, engines, and railties goes here.
     #
