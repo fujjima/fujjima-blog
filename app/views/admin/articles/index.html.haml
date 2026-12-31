@@ -1,16 +1,18 @@
 = vite_javascript_tag 'admin_articles_index'
 
 -# ソートアイコンを出しておく
-%table.table
-  %thead.thead-light
-    %tr
-      %th{scope: "col", class: 'sortable'} id
-      %th{scope: "col"} title
-      %th{scope: "col"} content
-      -# statusはチェック状態にしておく
-      %th{scope: "col", class: 'sortable'} published
-      %th{scope: "col", class: 'sortable'} published_at
-      %th{scope: "col"} edit
-      %th{scope: "col"} delete
-  %tbody
-    = render partial: 'layouts/admin/articles/article', collection: @articles
+-# NOTE: sortable の列は、見出しの文字列をそのままソート対象のカラム名として使う（components/admin/articles/articles.js）
+.overflow-x-auto.rounded.bg-white.shadow
+  %table.w-full.table-fixed.text-left{ class: 'min-w-4xl' }
+    %thead.border-b-2.border-gray-200.bg-gray-50
+      %tr
+        %th.sortable{ scope: 'col', class: 'w-16 cursor-pointer p-3 hover:bg-blue-50' } id
+        %th.p-3{ scope: 'col', class: 'w-1/5' } title
+        %th.p-3{ scope: 'col' } content
+        -# statusはチェック状態にしておく
+        %th.sortable{ scope: 'col', class: 'w-28 cursor-pointer p-3 hover:bg-blue-50' } published
+        %th.sortable{ scope: 'col', class: 'w-32 cursor-pointer p-3 hover:bg-blue-50' } published_at
+        %th.w-16.p-3{ scope: 'col' } edit
+        %th.w-20.p-3{ scope: 'col' } delete
+    %tbody.divide-y.divide-gray-200
+      = render partial: 'layouts/admin/articles/article', collection: @articles

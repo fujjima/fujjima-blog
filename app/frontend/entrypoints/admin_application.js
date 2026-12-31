@@ -1,9 +1,7 @@
 import Rails from "@rails/ujs"
 import '@fortawesome/fontawesome-free/js/all'
-import 'bootstrap'
-import 'admin-lte'
-import '@/stylesheets/admin/admin.scss'
-import 'tailwindcss/utilities';
+import '@/stylesheets/admin/admin.css'
+import '@/components/admin/layout.js'
 
 Rails.start()
 

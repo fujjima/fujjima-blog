@@ -1,34 +1,13 @@
-/ Left navbar links
-%ul.navbar-nav
-  %li.nav-item
-    %a.nav-link{"data-widget" => "pushmenu", href: "#", role: "button"}
-      %i.fas.fa-bars
-/ SEARCH FORM
-%form.form-inline.ml-3
-  .input-group.input-group-sm
-    %input.form-control.form-control-navbar{"aria-label" => "Search", placeholder: "Search", type: "search"}/
-    .input-group-append
-      %button.btn.btn-navbar{type: "submit"}
-        %i.fas.fa-search
-/ Right navbar links
-%ul.navbar-nav.ml-auto
-  / Messages Dropdown Menu
-  / Notifications Dropdown Menu
-  %li.nav-item
-    %a.nav-link{"data-widget" => "fullscreen", href: "#", role: "button"}
+%header.sticky.top-0.z-10.flex.h-14.items-center.justify-between.border-b.border-gray-200.bg-white.px-2.text-gray-500
+  %button{ type: 'button', class: 'p-2 hover:text-gray-900', 'aria-label': 'サイドバーの開閉', data: { sidebar_toggle: true } }
+    %i.fas.fa-bars
+  .flex.items-center
+    %button{ type: 'button', class: 'p-2 hover:text-gray-900', 'aria-label': '全画面表示の切り替え', data: { fullscreen_toggle: true } }
       %i.fas.fa-expand-arrows-alt
-  %li.nav-item.dropdown
-    %a.nav-link{"data-toggle": "dropdown"}
-      %i.fas.fal.fa-user
-    .dropdown-menu.dropdown-menu-lg.dropdown-menu-right
-      .card.border-0{:style => "width: 18rem;"}
-        .bg-image.hover-overlay.ripple{"data-mdb-ripple-color" => "light"}
-          %img.img-fluid{:src => "https://mdbootstrap.com/img/new/standard/nature/111.jpg"}/
-          %a{:href => "#!"}
-            .mask{:style => "background-color: rgba(251, 251, 251, 0.15)"}
-        .card-body
-          -# %h5.card-title Card title
-          %p.card-text.text-center
-            = current_user.email
-          %br
-          = link_to "Logout", admin_logout_path, method: :post, class: 'btn btn-primary'
+    %button{ type: 'button', class: 'p-2 hover:text-gray-900', 'aria-label': 'ユーザーメニュー', popovertarget: 'user-menu' }
+      %i.fas.fa-user
+
+-# NOTE: display を指定するクラス（flex など）を付けると、閉じた状態でも表示されてしまう
+#user-menu{ popover: 'auto', class: 'fixed top-14 right-2 bottom-auto left-auto w-72 rounded border border-gray-200 bg-white p-4 text-center shadow-lg' }
+  %p.mb-4.break-all= current_user.email
+  = link_to "Logout", admin_logout_path, method: :post, class: 'btn-primary'

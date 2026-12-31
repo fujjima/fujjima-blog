@@ -7,7 +7,7 @@ $(function () {
   history.replaceState({}, '', fullPathWithOutQuery());
 
   // TODO: ロードされた段階で、クエリストリングを読んでソート対象のヘッダーに対してアイコンを追加する
-  $('.thead-light th.sortable').on('click', (e) => {
+  $('th.sortable').on('click', (e) => {
     const sortTarget = e.target.textContent
     if (!sortTarget) return;
 
