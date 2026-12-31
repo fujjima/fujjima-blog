@@ -1,7 +1,8 @@
 !!!
-%html
+%html{ lang: 'ja' }
   %head
     %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
+    %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1' }/
     %title FujjimaBlog
     = csrf_meta_tags
     = csp_meta_tag
@@ -10,16 +11,11 @@
     = vite_client_tag
     = vite_javascript_tag 'admin_application'
 
-  -# TODO: admin, loginで共通のテンプレートファイルを使用したい
-  %body.hold-transition.sidebar-mini
-    .wrapper
-      = render 'layouts/admin/sidebar'
-      %nav.main-header.navbar.navbar-expand.navbar-white.navbar-light
-        = render 'layouts/admin/header'
-      .content-wrapper
-        - flash.each do |key, value|
-          - key = 'info' if key == 'notice'
-          - key = 'danger' if key == 'alert'
-          = content_tag :div, value, class: "alert alert-#{key}"
-        .content
-          = yield
+  -# サイドバーの開閉状態は data-sidebar-open / data-sidebar-collapsed で表す（components/admin/layout.js）
+  %body.group.bg-gray-100.text-gray-900{ data: { admin_layout: true } }
+    = render 'layouts/admin/sidebar'
+    %div{ class: 'min-h-screen transition-[padding] lg:pl-60 lg:group-data-sidebar-collapsed:pl-0' }
+      = render 'layouts/admin/header'
+      %main.p-4
+        = render 'layouts/admin/flash'
+        = yield

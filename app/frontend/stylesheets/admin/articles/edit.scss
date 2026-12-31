@@ -1,9 +1,12 @@
-@use "@/stylesheets/task_list" as *;
+@use "@/stylesheets/theme";
+@use "@/stylesheets/markdown_body" as *;
 
 // 本文の入力欄（CodeMirror）
 #admin-article-editor {
   .cm-editor {
     height: 734px;
+    // NOTE: 指定しないと、ブラウザの等幅フォントの既定値（13px）で表示される
+    font-size: 1rem;
     overflow: hidden;
     resize: vertical;
     background: #fff;
@@ -25,14 +28,31 @@
   }
 }
 
+// プレビュー。公開画面の記事と同じ見た目にする
 #markdown-preview {
-  height: 100%;
+  font-size: 18px;
+  line-height: 1.6;
   overflow-wrap: anywhere;
 
-  @include task-list;
+  @include markdown-body;
+
+  // Tailwind のリセットで消える、ブラウザ標準の表示を戻す
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: revert;
+    line-height: 1.2;
+  }
+
+  ul, ol {
+    list-style: revert;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
 
   // プレビュー表示上だけ枠内に収める（アップロードする画像自体は縮小しない）
   img {
+    display: revert;
     max-width: 100%;
     height: auto;
   }

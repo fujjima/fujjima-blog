@@ -1,43 +1,19 @@
-/ Main Sidebar Container
-%aside.main-sidebar.sidebar-dark-primary.elevation-4
-  / Brand Logo
-  %a.brand-link{href: admin_dashboards_path}
-    %img.brand-image.img-circle.elevation-3{alt: "AdminLTE Logo", src: "#{vite_asset_path 'images/AdminLTELogo.png'}", style: "opacity: .8"}/
-    %span.brand-text.font-weight-light AdminLTE 3
-  / Sidebar
-  .sidebar
-    / SidebarSearch Form
-    .form-inline
-      .input-group{"data-widget" => "sidebar-search"}
-        %input.form-control.form-control-sidebar{"aria-label" => "Search", placeholder: "Search", type: "search"}/
-        .input-group-append
-          %button.btn.btn-sidebar
-            %i.fas.fa-search.fa-fw
-    / Sidebar Menu
-    %nav.mt-2
-      %ul.nav.nav-pills.nav-sidebar.flex-column{"data-accordion" => "false", "data-widget" => "treeview", role: "menu"}
-        /
-          Add icons to the links using the .nav-icon class
-          with font-awesome or any other icon font library
-        -# %li.nav-item
-        -#   = link_to admin_dashboards_path, class: "nav-link #{active_link('dashboards', 'index')}" do
-        -#     %i.nav-icon.fas.fa-tachometer-alt
-        -#     %p
-        -#       Dashboard
-        %li.nav-item
-          = link_to admin_articles_path, class: "nav-link #{active_link('articles', 'index')}" do
-            %i.nav-icon.far.fa-folder
-            %p
-              Articles
-        %li.nav-item
-          = link_to new_admin_article_path, class: "nav-link #{active_link('articles', 'new')}" do
-            %i.nav-icon.far.fa-file
-            %p
-              New Article
-        %li.nav-item
-          = link_to admin_tags_path, class: "nav-link #{active_link('tags', 'index')}" do
-            %i.nav-icon.fas.fa-tags
-            %p
-              Tags
-    / /.sidebar-menu
-  / /.sidebar
+-# スマホ幅でサイドバーを開いたときの背景。クリックで閉じる
+%div{ class: 'fixed inset-0 z-20 hidden bg-black/50 group-data-sidebar-open:block lg:group-data-sidebar-open:hidden', data: { sidebar_backdrop: true } }
+
+%aside{ class: 'invisible fixed inset-y-0 left-0 z-30 w-60 -translate-x-full overflow-y-auto bg-gray-800 transition-[translate,visibility] group-data-sidebar-open:visible group-data-sidebar-open:translate-x-0 lg:visible lg:translate-x-0 lg:group-data-sidebar-collapsed:invisible lg:group-data-sidebar-collapsed:-translate-x-full' }
+  = link_to 'fujjima blog', admin_dashboards_path, class: 'flex h-14 items-center border-b border-gray-700 px-6 text-xl text-gray-200 hover:text-white'
+  %nav.p-2
+    %ul.space-y-1
+      %li
+        = link_to admin_articles_path, class: ['sidebar-link', active_link('articles', 'index')] do
+          %i.far.fa-folder.fa-fw
+          Articles
+      %li
+        = link_to new_admin_article_path, class: ['sidebar-link', active_link('articles', 'new')] do
+          %i.far.fa-file.fa-fw
+          New Article
+      %li
+        = link_to admin_tags_path, class: ['sidebar-link', active_link('tags', 'index')] do
+          %i.fas.fa-tags.fa-fw
+          Tags

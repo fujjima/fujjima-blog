@@ -1,14 +1,15 @@
 -# TODO: ソート時は、矢印アイコンをつけておく
 -# 他の項目でソートされた際には、前のアイコンを削除して、新しいソートを行う
-%tr
-  %td.id{:scope => "row"}=  article.id
-  %td.title= article.title
-  %td.text= article.text
-  %td.status= content_tag :span, article.published ? 'published' : 'draft', class: "badge badge-#{article.published ? 'primary' : 'warning'}"
-  %td.published_at= fotmat_date(article.published_at)
-  %td.edit
-    = link_to edit_admin_article_path(article.id) do
+%tr.align-top
+  %td.p-3= article.id
+  %td.p-3.break-words= article.title
+  %td.p-3
+    .line-clamp-4.break-all= article.text
+  %td.p-3= content_tag :span, article.published ? 'published' : 'draft', class: ['badge', article.published ? 'badge-published' : 'badge-draft']
+  %td.p-3= fotmat_date(article.published_at)
+  %td.p-3
+    = link_to edit_admin_article_path(article.id), class: 'text-blue-600 hover:text-blue-800' do
       = fa_icon 'edit'
-  %td.delete
-    = link_to admin_article_path(article.id), method: :delete do
+  %td.p-3
+    = link_to admin_article_path(article.id), method: :delete, class: 'text-blue-600 hover:text-blue-800' do
       = fa_icon 'trash'

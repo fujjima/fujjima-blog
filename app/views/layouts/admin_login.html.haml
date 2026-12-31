@@ -1,16 +1,15 @@
 !!!
-%html
+%html{ lang: 'ja' }
   %head
     %meta{:content => "text/html; charset=UTF-8", "http-equiv" => "Content-Type"}/
-    %title FujjimaBlog
+    %meta{ name: 'viewport', content: 'width=device-width, initial-scale=1' }/
+    %title Log in | FujjimaBlog
     = csrf_meta_tags
     = csp_meta_tag
+    = vite_client_tag
     = vite_javascript_tag 'admin_application'
-  %body
-    -# メッセージがある場合、メッセージ内容も表示
-    - flash.each do |key, value|
-      - key = 'info' if key == 'notice'
-      - key = 'danger' if key == 'alert'
-      = content_tag :div, value, class: "alert alert-#{key}"
-    .content
+  %body.flex.min-h-screen.items-center.justify-center.bg-gray-200.p-4.text-gray-900
+    %main.w-full.max-w-sm
+      -# メッセージがある場合、メッセージ内容も表示
+      = render 'layouts/admin/flash'
       = yield

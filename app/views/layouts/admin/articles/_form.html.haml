@@ -4,24 +4,25 @@
 = form_with model: [:admin, article], local: true, multipart: true, id: 'admin-article-form' do |f|
   - if article.errors.any?
     .alert.alert-danger
-      %ul.mb-0
+      %ul.list-disc.pl-5
         - article.errors.full_messages.each do |message|
           %li= message
   .form-group
-    = f.label :title
-    = f.text_field :title, class: 'form-control'
+    = f.label :title, class: 'form-label'
+    = f.text_field :title, class: 'form-input'
   .form-group
-    = f.label :published
-    = f.select :published, [['publish', true], ['draft', false]], {}, class: 'form-control'
+    = f.label :published, class: 'form-label'
+    = f.select :published, [['publish', true], ['draft', false]], {}, class: 'form-input'
   -# TODO: タグのリストが表示されないので調査する
   .form-group
-    = f.label :tags
+    = f.label :tags, class: 'form-label'
     = f.text_area :tags, value: article.tags.pluck(:name), placeholder: 'tag name', name: 'tags', id: 'tag-area', data: {tag: @tag_names}
   .form-group
-    = f.label :text
-    .row
-      .col-md-6
-        = f.text_area :text, id: 'admin-article-text', class: 'form-control', size: '30x30'
-      .col-md-6.border
+    = f.label :text, class: 'form-label'
+    -# min-w-0: 長いコードなどで列の幅が広がるのを防ぐ
+    .grid.gap-4{ class: 'lg:grid-cols-2' }
+      .min-w-0
+        = f.text_area :text, id: 'admin-article-text', class: 'form-input', size: '30x30'
+      .min-w-0.rounded.border.border-gray-300.bg-white.p-4
         #markdown-preview
-  = f.submit nil, class: 'btn btn-primary'
+  = f.submit nil, class: 'btn-primary'

@@ -1,0 +1,71 @@
+/*
+ * 管理画面の共通スタイル（Tailwind CSS）
+ * NOTE: Tailwind 4 は Sass では処理できないため、このファイルは .css のままにする
+ *
+ * クラス名の検出対象は管理画面のファイルに限定する（公開画面では Tailwind を使っていない）
+ */
+@import "tailwindcss" source(none);
+
+@source "../../../views/admin";
+@source "../../../views/layouts/admin";
+@source "../../../views/layouts/admin.html.haml";
+@source "../../../views/layouts/admin_login.html.haml";
+@source "../../components/admin";
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* 複数の画面で使う部品のみ定義する。それ以外はビューにユーティリティクラスを書く */
+@layer components {
+  .btn-primary {
+    @apply inline-block cursor-pointer rounded bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700;
+  }
+
+  .form-group {
+    @apply mb-4;
+  }
+
+  .form-label {
+    @apply mb-2 block font-bold;
+  }
+
+  .form-input {
+    @apply block w-full rounded border border-gray-300 bg-white px-3 py-2 focus:border-blue-400 focus:outline-none;
+  }
+
+  .alert {
+    @apply mb-4 rounded px-4 py-3;
+  }
+
+  .alert-info {
+    @apply bg-cyan-700 text-white;
+  }
+
+  .alert-danger {
+    @apply bg-red-600 text-white;
+  }
+
+  .badge {
+    @apply inline-block rounded px-1.5 py-0.5 text-xs font-bold;
+  }
+
+  .badge-published {
+    @apply bg-blue-600 text-white;
+  }
+
+  .badge-draft {
+    @apply bg-amber-400 text-gray-900;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded px-4 py-2 text-gray-300 transition-colors hover:bg-gray-700 hover:text-white;
+  }
+
+  .sidebar-link.active {
+    @apply bg-blue-600 text-white;
+  }
+}
