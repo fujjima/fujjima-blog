@@ -8,7 +8,7 @@
     "@codemirror/search": "^6.7.3",
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
-    "@fortawesome/fontawesome-free": "5.15.4",
+    "@fortawesome/fontawesome-free": "7.3.1",
     "@rails/ujs": "7.1.600",
     "@tailwindcss/vite": "^4.3.5",
     "@yaireo/tagify": "4.31.3",
