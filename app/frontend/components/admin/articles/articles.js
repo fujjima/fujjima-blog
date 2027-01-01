@@ -1,13 +1,15 @@
+import Rails from '@rails/ujs'
+
 const fullPathWithOutQuery = () => {
   return `${location.protocol}//${location.host}${location.pathname}`
 }
 
-$(function () {
+document.addEventListener('DOMContentLoaded', () => {
   // NOTE: 画面読み込み時にクエリを消去する
   history.replaceState({}, '', fullPathWithOutQuery());
 
   // TODO: ロードされた段階で、クエリストリングを読んでソート対象のヘッダーに対してアイコンを追加する
-  $('th.sortable').on('click', (e) => {
+  const sortArticles = (e) => {
     const sortTarget = e.target.textContent
     if (!sortTarget) return;
 
@@ -28,9 +30,14 @@ $(function () {
 
     // TODO: 任意にajax通信（jsでの書き換えを希望のケース）する時の書き方
     // TODO: ブログ記事
-    $.ajax({
+    Rails.ajax({
+      type: 'GET',
       url: window.location.href,
       dataType: 'script'
     })
+  }
+
+  document.querySelectorAll('th.sortable').forEach((header) => {
+    header.addEventListener('click', sortArticles)
   })
 });

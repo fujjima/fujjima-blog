@@ -4,5 +4,3 @@ import '@/components/icons.js'
 import '@/components/admin/layout.js'
 
 Rails.start()
-
-window.$ = $;
