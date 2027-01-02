@@ -584,10 +584,10 @@
   resolved "https://registry.yarnpkg.com/@tybys/wasm-util/-/wasm-util-0.11.3.tgz#fff372bad233568fd0c94938fa3d1aa5be2a6c2a"
   integrity sha512-XH2aTATkLWMdOSvCl33Ntplqo75WQThGtsY1Qo7Fw7tMVh4HimC06fVYlZnErRZbBUNvmK5caxo3CZJxyHTsiQ==
 
-"@yaireo/tagify@4.31.3":
-  version "4.31.3"
-  resolved "https://registry.yarnpkg.com/@yaireo/tagify/-/tagify-4.31.3.tgz#bc11f30fc137ac662303ed4db7aa2f4c3866777d"
-  integrity sha512-YpBvYxqkJkOGyHg+0OzTCgt8Zb4vlYq+qE7jgxBLyPrvheSI0SXj3dbc4lVhCQhtbos4Kb2+t7ou8a+LYQk0Og==
+"@yaireo/tagify@4.39.0":
+  version "4.39.0"
+  resolved "https://registry.yarnpkg.com/@yaireo/tagify/-/tagify-4.39.0.tgz#ddb02902a3859c6d950724346376b7a09d247f01"
+  integrity sha512-7T/4PyjzrHj8QO5s06V1wV27AK6H6KtzTkFMPzm1lMKHs/rXioIbNBxxswKg2IkAfYrATRKLok5ZEJ6g3m262w==
 
 chokidar@^5.0.0:
   version "5.0.0"
