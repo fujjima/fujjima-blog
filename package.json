@@ -11,7 +11,7 @@
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
-    "@rails/ujs": "7.1.3",
+    "@rails/ujs": "7.1.600",
     "@tailwindcss/vite": "^4.3.5",
     "@yaireo/tagify": "4.31.3",
     "highlight.js": "^11.13.0",
