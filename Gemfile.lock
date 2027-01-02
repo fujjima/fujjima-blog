@@ -159,8 +159,6 @@ GEM
     faraday-rack (1.0.0)
     faraday-retry (1.0.3)
     ffi (1.16.3)
-    font-awesome-rails (4.7.0.9)
-      railties (>= 3.2, < 9.0)
     globalid (1.2.1)
       activesupport (>= 6.1)
     google-apis-core (0.11.3)
@@ -505,7 +503,6 @@ DEPENDENCIES
   byebug
   capybara (>= 2.15)
   factory_bot_rails
-  font-awesome-rails
   google_drive
   haml-rails
   kaminari

@@ -36,13 +36,12 @@ const resolvePlaceholders = (text) => {
 }
 
 // マークダウンをプレビュー画面に表示する
-const preview = function (sel) {
-  const html = renderMarkdown(resolvePlaceholders(sel.val()));
-  $(`#${PREVIEW_ID}`).html(html);
+const preview = (text) => {
+  document.getElementById(PREVIEW_ID).innerHTML = renderMarkdown(resolvePlaceholders(text))
 }
 
 // テキストエリア内の内容をプレビュー画面に反映する
-const updatePreview = () => preview($(`#${TEXTAREA_ID}`))
+const updatePreview = () => preview(document.getElementById(TEXTAREA_ID).value)
 
 const imagePlaceholder = ({ title = '', token = '' }) => {
   return `![${title}](upload://${token})`
@@ -102,7 +101,7 @@ const handleDroppedFiles = (view, files) => {
   }
 }
 
-$(function () {
+document.addEventListener('DOMContentLoaded', () => {
   const view = createEditor({
     textarea: document.getElementById(TEXTAREA_ID),
     onChange: updatePreview,
@@ -113,7 +112,7 @@ $(function () {
   updatePreview();
 
   // 保存時に画像ファイルをフォームへ載せる
-  $(`#${FORM_ID}`).on("submit", function () {
-    attachPendingImagesToForm(this)
+  document.getElementById(FORM_ID).addEventListener('submit', (e) => {
+    attachPendingImagesToForm(e.currentTarget)
   });
 });

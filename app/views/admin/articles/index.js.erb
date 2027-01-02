@@ -1,1 +1,1 @@
-$('tbody').html("<%= j(render partial: 'layouts/admin/articles/article', collection: @articles) %>")
+document.querySelector('tbody').innerHTML = "<%= j(render partial: 'layouts/admin/articles/article', collection: @articles) %>"

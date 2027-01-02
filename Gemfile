@@ -14,7 +14,6 @@ gem 'sass-rails', '>= 6'
 gem 'aws-sdk-s3'
 # Reduces boot times through caching; required in config/boot.rb
 gem 'bootsnap', '>= 1.4.2', require: false
-gem 'font-awesome-rails'
 gem 'google_drive'
 gem 'haml-rails'
 gem 'kaminari'

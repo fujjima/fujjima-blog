@@ -9,7 +9,7 @@
   %td.p-3= fotmat_date(article.published_at)
   %td.p-3
     = link_to edit_admin_article_path(article.id), class: 'text-blue-600 hover:text-blue-800' do
-      = fa_icon 'edit'
+      %i.fas.fa-edit.fa-width-auto
   %td.p-3
     = link_to admin_article_path(article.id), method: :delete, class: 'text-blue-600 hover:text-blue-800' do
-      = fa_icon 'trash'
+      %i.fas.fa-trash.fa-width-auto
